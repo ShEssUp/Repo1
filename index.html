@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f1efeb">
+<title>نسيج — معرض لوحات</title>
+<meta name="claude:search" content="Catalogue en ligne d'une exposition de peinture intitulée Nassij (نسيج), en arabe : vingt œuvres à l'huile et à l'acrylique avec titre, technique, dimensions et prix. Un QR code unique ouvre le catalogue sur téléphone ; chaque œuvre s'agrandit au clic. Mise en page de galerie, murs blancs, grandes images.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--wall:light-dark(#f1efeb,#1b1c20);--ink:light-dark(#16171a,#eeece8);--mut:light-dark(#62646b,#a4a6ad);--acc:light-dark(#9b1c1c,#f08a7e);--line:light-dark(#dcdad5,#2c2d33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Naskh Arabic",serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi",sans-serif;line-height:1.1;margin:0}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:72vh;background:var(--wall)}
+.hero .t{padding:clamp(28px,6vw,80px);display:flex;flex-direction:column;justify-content:center;gap:18px}
+.hero h1{font-size:clamp(56px,11vw,120px);font-weight:700;color:var(--acc)}
+.hero p{margin:0;color:var(--mut);max-width:34ch}
+.hero .org{font-size:14px}
+.hero .ev{color:var(--ink);font-weight:600}
+.hero .n{font-family:"Reem Kufi";font-size:20px;color:var(--ink)}
+.hero .n b{color:var(--acc)}
+.hero figure{margin:0;padding:clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:center}
+.hero figure img{max-height:82vh;width:auto;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+</style>
+<header class="hero">
+  <div class="t">
+    <p class="org">وزارة الشؤون الثقافية · المندوبية الجهوية بسوسة · دار الثقافة أكودة</p>
+    <h1>نسيج</h1>
+    <p class="n">للفنّانة التشكيلية <b>هناء بن أحمد الصدي</b></p>
+    <p class="ev">الأحد 13 ديسمبر 2026 · الساعة 14:00 · دار الثقافة أكودة</p>
+    <p>21 عملًا فنّيًا، زيت وأكريليك على قماش. اضغط على أيّ لوحة لتكبيرها، واسحب يمينًا أو يسارًا للتنقّل.</p>
+  </div>
+  <figure><img src="img/affiche.jpg" alt="ملصق معرض نسيج للفنّانة هناء بن أحمد الصدي"></figure>
+</header>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar div{max-width:1240px;margin:auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--ink)}
+.bar button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar span{margin-inline-start:auto;color:var(--mut);font-size:14px}
+</style>
+<nav class="bar"><div id="flt">
+  <button data-f="all" aria-pressed="true">الكلّ</button>
+  <button data-f="زيتي">زيتي</button>
+  <button data-f="أكريليك">أكريليك</button>
+  <button data-f="sale">متاح للاقتناء</button>
+  <span id="cnt"></span>
+</div></nav>
+
+<style>
+main{max-width:1240px;margin:auto;padding:40px 16px 80px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 32px;align-items:end}
+.w{scroll-margin-top:80px}
+.w button.im{all:unset;cursor:zoom-in;display:block;background:var(--wall);padding:18px;border-radius:2px}
+.w button.im:focus-visible{outline:3px solid var(--acc)}
+.w img{margin:auto;max-height:340px;width:auto;box-shadow:0 6px 18px rgb(0 0 0/.18)}
+.w .c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;padding-top:12px;align-items:baseline}
+.w .no{font-family:"Reem Kufi";color:var(--mut);font-size:15px}
+.w h3{font-size:22px}
+.w .p{font-weight:600;white-space:nowrap}
+.w .p.pc{color:var(--mut);font-weight:400;font-size:15px}
+.w .m{grid-column:2/4;color:var(--mut);font-size:15px}
+.w.hi button.im{outline:3px solid var(--acc)}
+</style>
+<main><div id="grid"></div></main>
+
+<style>
+.qr{background:var(--wall);padding:56px 16px}
+.qr div{max-width:1240px;margin:auto;display:flex;gap:40px;align-items:center;justify-content:center;flex-wrap:wrap}
+.qr img{width:min(320px,80vw);background:#fff;padding:14px;border-radius:4px}
+.qr h2{font-size:clamp(30px,5vw,44px);margin-bottom:12px}
+.qr p{margin:0;color:var(--mut);max-width:34ch}
+</style>
+<section class="qr" id="qr"><div>
+  <img src="img/qr.png" alt="رمز QR للكتالوج">
+  <div><h2>شارك الكتالوج</h2><p>اعرض هذا الرمز على من يرافقك ليفتح الكتالوج على هاتفه. نسخة مطبوعة متوفّرة في المعرض.</p></div>
+</div></section>
+
+<style>
+footer{background:var(--wall);padding:32px 16px;text-align:center;color:var(--mut);font-size:15px}
+</style>
+<footer>معرض «نسيج» للفنّانة هناء بن أحمد الصدي · دار الثقافة أكودة · الأسعار بالدينار التونسي · للاقتناء أو الاستفسار، توجّهوا إلى مسؤول المعرض.</footer>
+
+<style>
+#dlg{position:fixed;inset:0;z-index:20;background:#0c0c0e;color:#f3f1ec;display:none;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);}
+#dlg.on{display:grid}
+#dlg .pic{display:flex;align-items:center;justify-content:center;padding:24px}
+#dlg .pic img{max-height:calc(100vh - 48px);max-width:100%;object-fit:contain}
+#dlg .inf{padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+#dlg h2{font-size:clamp(32px,5vw,48px)}
+#dlg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:17px}
+#dlg dt{color:#a9abb2}
+#dlg dd{margin:0}
+#dlg .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#dlg .row button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #55575e;background:none;color:inherit}
+#dlg .row button.pr{background:#f3f1ec;color:#111;border-color:#f3f1ec}
+
+#dlg .x{display:none;position:fixed;top:10px;left:10px;z-index:21;width:44px;height:44px;border-radius:22px;border:0;background:#f3f1ec;color:#111;font-size:22px;align-items:center;justify-content:center}
+/* Téléphone */
+@media(max-width:720px){
+.hero{grid-template-columns:1fr;min-height:0}
+.hero figure{order:-1;padding:0}
+.hero figure img{max-height:none;width:100%;box-shadow:none}
+.hero .t{padding:22px 18px 26px;gap:10px}
+.hero h1,.hero .org,.hero .n,.hero .ev{display:none}
+.hero .n{font-size:18px}
+.bar div{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 12px}
+.bar button{flex:none}
+.bar span{display:none}
+main{padding:20px 0 48px}
+#grid{grid-template-columns:1fr;gap:28px}
+.w button.im{padding:12px;border-radius:0}
+.w img{max-height:72vh;width:100%;object-fit:contain;box-shadow:none}
+.w .c{padding:10px 16px 0}
+.w h3{font-size:24px}
+.qr{padding:36px 18px}.qr div{gap:20px;text-align:center}.qr img{width:200px}.qr p{margin:auto}
+#dlg{grid-template-columns:1fr;grid-template-rows:auto 1fr;overflow:auto}
+#dlg .pic{padding:56px 0 8px}
+#dlg .pic img{max-height:62vh;width:100%}
+#dlg .inf{justify-content:start;padding:8px 18px 28px;gap:10px}
+#dlg h2{font-size:32px}
+#dlg .row{position:sticky;bottom:0;padding:10px 0;background:#0c0c0e}
+#dlg .row button{flex:1;padding:0 10px;white-space:nowrap}
+#dlg .x{display:flex}
+}
+</style>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <button class="x" id="bx2" aria-label="إغلاق">✕</button>
+  <div class="pic"><img id="di" alt=""></div>
+  <div class="inf">
+    <span id="dn" style="font-family:'Reem Kufi';color:#a9abb2"></span>
+    <h2 id="dt"></h2>
+    <dl><dt>التقنية</dt><dd id="dtq"></dd><dt>الأبعاد</dt><dd id="dd"></dd><dt>السعر</dt><dd id="dp"></dd></dl>
+    <div class="row">
+      <button id="bp">→ السابق</button><button id="bn">التالي ←</button>
+      <button id="bx" class="pr">كلّ الأعمال</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const W=[
+// [n° officiel (0 = inconnu), titre, technique, dimensions, prix, image]
+[1,"سحر ناعم","أكريليك","80 × 100 سم",0,1],
+[2,"تجلّي روحاني","زيتي","75 × 100 سم",3800,2],
+[4,"خلخال بنتي","زيتي","100 × 93 سم",0,3],
+[5,"جازية الهلالية","زيتي","63 × 82 سم",3800,4],
+[6,"ذكريات","زيتي","87 × 78 سم",1800,5],
+[7,"تخميرة","زيتي","102 × 153 سم",7500,6],
+[8,"سكون","زيتي","83 × 62 سم",1800,7],
+[9,"سيدي بلحسن الشاذلي","زيتي","80 × 110 سم",1800,22],
+[11,"نبض المدينة","أكريليك","84 × 64 سم",1800,8],
+[15,"عبور","زيتي","52 × 42 سم",300,10],
+[16,"همس الحقول","زيتي","60 × 78 سم",1800,11],
+[19,"حنين","زيتي","97 × 65 سم",1900,12],
+[20,"امتداد الزمن","زيتي","68 × 100 سم",2500,13],
+[22,"بهجة","زيتي","72 × 85 سم",1800,21],
+[23,"طعم الحياة","زيتي","56 × 75 سم",1500,14],
+[24,"لحظة","زيتي","75 × 87 سم",700,15],
+[29,"وهج المحيط","زيتي","60 × 60 سم",0,23],
+[0,"شواهد البقاء","زيتي","100 × 73 سم",2800,17],
+[0,"لحن التجاعيد","زيتي","60 × 70 سم",700,18],
+[0,"شموخ الصحراء","زيتي","100 × 73 سم",3800,19],
+[0,"ما وراء الهشاشة","زيتي","100 × 73 سم",3800,20]
+].map(r=>[r[1],r[2],r[3],r[4],r[0],r[5]]);
+const price=p=>p?String(p)+' د.ت':'مجموعة خاصة';
+const grid=document.getElementById('grid'),cnt=document.getElementById('cnt');
+const dm=w=>w[2].match(/\d+/g).map(Number),ar=w=>{const d=dm(w);return d[0]*d[1]};
+const ORD=W.map((w,i)=>i).sort((a,b)=>ar(W[b])-ar(W[a])||a-b);
+ORD.forEach((i,k)=>{W[i][4]=k+1});
+grid.innerHTML=ORD.map(i=>[W[i],i]).map(([w,i])=>`<article class="w" id="w${i+1}" data-t="${w[1]}" data-s="${w[3]?1:0}">
+<button class="im" data-i="${i}" aria-label="عرض ${w[0]}"><img src="img/${w[5]}.jpg" alt="${w[0]}" loading="lazy"></button>
+<div class="c"><span class="no">${w[4]||''}</span><h3>${w[0]}</h3><span class="p${w[3]?'':' pc'}">${price(w[3])}</span>
+<span class="m">${w[1]} · ${w[2]}</span></div></article>`).join('');
+
+function filter(f){
+  let n=0;
+  for(const a of grid.children){const ok=f==='all'||(f==='sale'?a.dataset.s==='1':a.dataset.t===f);a.hidden=!ok;if(ok)n++}
+  cnt.textContent=n+' عمل';
+  for(const b of document.querySelectorAll('#flt button'))b.setAttribute('aria-pressed',b.dataset.f===f)
+}
+document.getElementById('flt').addEventListener('click',e=>{const b=e.target.closest('button');if(b)filter(b.dataset.f)});
+filter('all');
+
+const dlg=document.getElementById('dlg');let cur=0;
+function show(i){
+  cur=(i+W.length)%W.length;const w=W[cur];
+  document.getElementById('di').src=`img/${w[5]}.jpg`;document.getElementById('di').alt=w[0];
+  document.getElementById('dn').textContent=w[4]?'العمل رقم '+w[4]:'';
+  document.getElementById('dt').textContent=w[0];
+  document.getElementById('dtq').textContent=w[1];
+  document.getElementById('dd').textContent=w[2];
+  document.getElementById('dp').textContent=price(w[3]);
+  dlg.classList.add('on');document.body.style.overflow='hidden';
+  if(location.hash!=='#w'+(cur+1))history.replaceState(null,'','#w'+(cur+1));
+  document.getElementById('bx').focus();
+}
+function close(){
+  dlg.classList.remove('on');document.body.style.overflow='';
+  const el=document.getElementById('w'+(cur+1));history.replaceState(null,'',' ');
+  for(const a of grid.children)a.classList.remove('hi');
+  if(el){el.classList.add('hi');el.scrollIntoView({block:'center'})}
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('button.im');if(b)show(+b.dataset.i)});
+document.getElementById('bx').onclick=close;document.getElementById('bx2').onclick=close;
+let tx=null;const pc=dlg.querySelector('.pic');
+pc.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+pc.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>50)step(d>0?1:-1)});
+const step=d=>{const k=ORD.indexOf(cur);show(ORD[(k+d+ORD.length)%ORD.length])};
+document.getElementById('bn').onclick=()=>step(1);
+document.getElementById('bp').onclick=()=>step(-1);
+document.addEventListener('keydown',e=>{if(!dlg.classList.contains('on'))return;
+  if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
+function route(){const m=/^#w(\d+)$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=W.length)show(+m[1]-1)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
